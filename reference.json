@@ -1,0 +1,163 @@
+[
+  {
+    "id": "move",
+    "title": "Make a sprite move",
+    "category": "Motion",
+    "terms": [
+      "move steps",
+      "position",
+      "direction",
+      "x and y",
+      "walk",
+      "coordinates"
+    ],
+    "summary": "Choose a starting position and direction, then move a number of steps.",
+    "test": "Click the green flag. Pip starts at x −120, faces right, and moves 80 steps to x −40.",
+    "scripts": [
+      {
+        "sprite": "Pet",
+        "scratchblocks": "when green flag clicked\ngo to x: (-120) y: (0)\npoint in direction (90)\nmove (80) steps"
+      }
+    ],
+    "mistakes": [
+      "A sprite moves in the direction it faces. Set its direction to 90 when you want it to move right.",
+      "If every run should start in the same place, put go to x: y: before the move block."
+    ]
+  },
+  {
+    "id": "animate",
+    "title": "Animate a sprite",
+    "category": "Looks",
+    "terms": [
+      "costume",
+      "next costume",
+      "animation",
+      "frames",
+      "walking",
+      "forever",
+      "wait"
+    ],
+    "summary": "Switch between costumes with a short wait so you can see each pose.",
+    "test": "Click the green flag and watch Pip's feet. The project switches between Step A and Step B every 0.2 seconds. Click Stop to end the animation.",
+    "scripts": [
+      {
+        "sprite": "Pet",
+        "scratchblocks": "when green flag clicked\nswitch costume to (Step A v)\nforever\n  wait (0.2) seconds\n  next costume\nend"
+      }
+    ],
+    "mistakes": [
+      "Next costume needs at least two different costumes to show a change.",
+      "Place wait inside the loop so every costume gets time on screen."
+    ]
+  },
+  {
+    "id": "repeat",
+    "title": "Repeat an action",
+    "category": "Control",
+    "terms": [
+      "repeat",
+      "loop",
+      "loops",
+      "four times",
+      "forever",
+      "wait"
+    ],
+    "summary": "Use a repeat block when you know how many times an action should happen.",
+    "test": "Click the green flag. Count four small moves to the right. Each move is 20 steps, so Pip travels 80 steps altogether.",
+    "scripts": [
+      {
+        "sprite": "Pet",
+        "scratchblocks": "when green flag clicked\ngo to x: (-120) y: (0)\npoint in direction (90)\nrepeat (4)\n  move (20) steps\n  wait (0.3) seconds\nend"
+      }
+    ],
+    "mistakes": [
+      "Put every action you want to repeat inside the repeat block. Here, both moving and waiting are inside.",
+      "Use repeat for a set number of actions. Forever keeps running until you stop the project."
+    ]
+  },
+  {
+    "id": "keys",
+    "title": "Detect a key press",
+    "category": "Events",
+    "terms": [
+      "keyboard",
+      "arrow",
+      "right arrow",
+      "input",
+      "controls",
+      "press a key"
+    ],
+    "summary": "Use a key-press event to run code when a particular key is pressed.",
+    "test": "With a keyboard, click the green flag to center Pip, then press the right arrow once. Pip's x position increases by 15.",
+    "scripts": [
+      {
+        "sprite": "Pet",
+        "scratchblocks": "when green flag clicked\ngo to x: (0) y: (0)\n\nwhen [right arrow v] key pressed\nchange x by (15)"
+      }
+    ],
+    "mistakes": [
+      "Match the event's key menu to the key you are testing.",
+      "Use change x by to move a little each time. Set x to sends the sprite to the same position each time."
+    ]
+  },
+  {
+    "id": "broadcast",
+    "title": "Send a message",
+    "category": "Events",
+    "terms": [
+      "broadcast",
+      "receive",
+      "messages",
+      "send",
+      "sprite to sprite",
+      "snack",
+      "talk"
+    ],
+    "summary": "A broadcast lets one sprite start a script on another sprite.",
+    "test": "Click the Feed button on the stage. Snack sends the message and Pip says “Crunch!”",
+    "scripts": [
+      {
+        "sprite": "Snack",
+        "scratchblocks": "when this sprite clicked\nbroadcast (snack time v)"
+      },
+      {
+        "sprite": "Pet",
+        "scratchblocks": "when I receive [snack time v]\nsay [Crunch!] for (2) seconds"
+      }
+    ],
+    "mistakes": [
+      "Choose the same message in broadcast and when I receive.",
+      "Select the sprite that should respond before adding the receiving script."
+    ]
+  },
+  {
+    "id": "score",
+    "title": "Keep score",
+    "category": "Variables",
+    "terms": [
+      "points",
+      "score",
+      "counter",
+      "count",
+      "variable",
+      "reset",
+      "add to score"
+    ],
+    "summary": "Store points in a variable, reset it at the start, and add a point for an action.",
+    "test": "Click the green flag to reset the Score display to 0. Tap Pip three times to see 3. Pip also says the new score after each tap.",
+    "scripts": [
+      {
+        "sprite": "Stage",
+        "scratchblocks": "when green flag clicked\nset [Score v] to (0)\nshow variable [Score v]"
+      },
+      {
+        "sprite": "Pet",
+        "scratchblocks": "when this sprite clicked\nchange [Score v] by (1)\nsay (Score) for (1) seconds"
+      }
+    ],
+    "mistakes": [
+      "Use change Score by 1 to add a point. Set Score to 1 gives you the same score every time.",
+      "Reset Score under the green flag so each new round starts at zero."
+    ]
+  }
+]

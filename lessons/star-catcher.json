@@ -1,0 +1,293 @@
+{
+  "id": "star-catcher",
+  "number": 2,
+  "unit": "game-mechanics",
+  "title": "Star Catcher",
+  "mission": "Steer a spaceship under falling stars and earn one point for each catch.",
+  "estimatedMinutes": {
+    "min": 30,
+    "max": 45
+  },
+  "concepts": [
+    "Arrow keys",
+    "Catching stars",
+    "Variables"
+  ],
+  "required": true,
+  "thumbnail": {
+    "path": "projects/star-catcher/assets/ship.svg",
+    "alt": "A silver spaceship with a blue dome."
+  },
+  "demo": {
+    "scratchId": 1451285212,
+    "file": "examples/star-catcher-demo.sb3",
+    "explorationPrompt": "Start the game and let the first star land on your ship. Now try to miss one. What happens to the score?",
+    "controls": [
+      "Press Start. Your ship starts in the middle.",
+      "Press ← or → to move one step. You can also use Move left and Move right, or slide your finger across the stage.",
+      "Catch five stars. Press Stop to end play or Restart to begin again at zero."
+    ],
+    "actions": [
+      {
+        "label": "Move left",
+        "sprite": "Ship",
+        "key": "left arrow"
+      },
+      {
+        "label": "Move right",
+        "sprite": "Ship",
+        "key": "right arrow"
+      }
+    ]
+  },
+  "starter": {
+    "scratchId": 1451285385,
+    "file": "examples/star-catcher-starter.sb3",
+    "openInstructions": "In Scratch, choose File → Load from your computer and open star-catcher-starter.sb3. Select Ship to start coding.",
+    "saveInstructions": "Choose File → Save to your computer. Name your copy Star Catcher — Your Name. Reopen your saved copy next time and save again after making changes."
+  },
+  "requiredChallenges": [
+    {
+      "id": "steer",
+      "title": "Steer the ship.",
+      "expectedBehavior": "Start in the middle. Press ← to move left or → to move right.",
+      "conceptExplanation": "Each key starts its own stack. Changing x moves Ship sideways. A negative number moves it left and a positive number moves it right.",
+      "guidedSteps": [
+        "Select Ship. Under the green flag, add go to x: 0 y: −90. This puts Ship near the bottom.",
+        "Start a new stack with when space key pressed. Open its menu and choose left arrow. Snap change x by −30 below it.",
+        "Duplicate that stack. Choose right arrow and change −30 to 30.",
+        "Using a touchscreen without a keyboard? Use the Slide to steer example below instead of the key stacks."
+      ],
+      "hints": {
+        "think": "How could you make two equal steps go in opposite directions?",
+        "find": [
+          "Events → when green flag clicked, when key pressed",
+          "Motion → go to x: y:, change x by, set x to (touch)",
+          "Control → forever, if then (touch)",
+          "Sensing → mouse down?, mouse x (touch)"
+        ],
+        "build": [
+          {
+            "sprite": "Ship",
+            "change": "add",
+            "placement": "Keyboard • Add three separate stacks on Ship.",
+            "scratchblocks": "when green flag clicked\ngo to x: (0) y: (-90)\n\nwhen [left arrow v] key pressed\nchange x by (-30)\n\nwhen [right arrow v] key pressed\nchange x by (30)"
+          },
+          {
+            "sprite": "Ship",
+            "change": "add",
+            "placement": "Slide to steer • On a touchscreen, use this one stack. Hold a finger on the stage and slide it sideways. Scratch calls your finger position mouse x.",
+            "scratchblocks": "when green flag clicked\ngo to x: (0) y: (-90)\nforever\n  if <mouse down?> then\n    set x to (mouse x)\n  end\nend"
+          }
+        ]
+      },
+      "experiment": "Try −15 and 15. How does a smaller step change the way you steer?",
+      "functionalTest": "Press the flag. Tap ← once and → once. Ship should return to the middle. On a touchscreen, slide left and back to the middle.",
+      "step": 1
+    },
+    {
+      "id": "fall",
+      "title": "Make stars fall.",
+      "expectedBehavior": "Star falls down the middle first. After it passes the ship, it drops again from a random spot.",
+      "conceptExplanation": "One sprite can play every star. A loop changes y, its height. A new x makes the next drop harder to predict.",
+      "guidedSteps": [
+        "Select Star. Start at x 0, y 140 when the flag is clicked.",
+        "Add a forever loop. Inside it, change y by −4. Below that, add an if to check whether y position is less than −110.",
+        "Inside the if, send Star back to y 140. Drop pick random into the x slot and set its range to −180 through 180."
+      ],
+      "hints": {
+        "think": "Which number should change as Star falls? Which number should change between drops?",
+        "find": [
+          "Events → when green flag clicked",
+          "Motion → go to x: y:, change y by, y position",
+          "Control → forever, if then",
+          "Operators → less than, pick random"
+        ],
+        "build": [
+          {
+            "sprite": "Star",
+            "change": "add",
+            "placement": "Add this stack on Star. Keep your Ship code.",
+            "scratchblocks": "when green flag clicked\ngo to x: (0) y: (140)\nforever\n  change y by (-4)\n  if <(y position) < (-110)> then\n    go to x: (pick random (-180) to (180)) y: (140)\n  end\nend"
+          }
+        ]
+      },
+      "experiment": "Compare −2 and −6 for the fall step. Choose a speed that gives a friend time to steer.",
+      "functionalTest": "Move Ship away from the middle. Watch at least four drops. Star should return to the top each time and fall in different places.",
+      "step": 2
+    },
+    {
+      "id": "score",
+      "title": "Count each catch once.",
+      "expectedBehavior": "A catch earns one point and sends Star back up. A miss earns nothing. The flag resets Score.",
+      "conceptExplanation": "A variable stores a number. The loop checks for a collision many times a second. Moving Star away right after a catch stops it from scoring again.",
+      "guidedSteps": [
+        "Select the Stage. In Variables, choose Make a Variable. Name it Score for all sprites. Set it to 0 and show it when the flag is clicked.",
+        "Select Star. Inside forever, add a second if below the entire miss check. Put touching Ship in its diamond slot.",
+        "Inside the new if, change Score by 1. Duplicate the random go to block from the miss check and put the copy below the score change."
+      ],
+      "hints": {
+        "think": "What would happen if Star stayed on Ship for several trips through the loop?",
+        "find": [
+          "Variables → Make a Variable, set Score to, show variable Score, change Score by",
+          "Events → when green flag clicked",
+          "Control → forever, if then",
+          "Sensing → touching (choose Ship)",
+          "Motion → go to x: y:, change y by, y position",
+          "Operators → less than, pick random"
+        ],
+        "build": [
+          {
+            "sprite": "Stage",
+            "change": "add",
+            "placement": "Add a new stack on the Stage.",
+            "scratchblocks": "when green flag clicked\nset [Score v] to (0)\nshow variable [Score v]"
+          },
+          {
+            "sprite": "Star",
+            "change": "modify",
+            "placement": "Keep Step 2. Add the catch check inside forever, just below the end of the first if.",
+            "scratchblocks": "when green flag clicked\ngo to x: (0) y: (140)\nforever\n  change y by (-4)\n  if <(y position) < (-110)> then\n    go to x: (pick random (-180) to (180)) y: (140)\n  end\n  if <touching [Ship v] ?> then\n    change [Score v] by (1)\n    go to x: (pick random (-180) to (180)) y: (140)\n  end\nend"
+          }
+        ]
+      },
+      "experiment": "Try awarding two points. Predict the score after three catches, then restore one point per catch.",
+      "functionalTest": "Press the flag and stay still. The first catch changes 0 to 1. Steer away from the next star and check that Score stays at 1. Restart to see 0.",
+      "step": 3
+    }
+  ],
+  "functionalChecklist": [
+    {
+      "id": "steering",
+      "label": "I can steer Ship left and right."
+    },
+    {
+      "id": "miss",
+      "label": "A missed star returns to the top without scoring."
+    },
+    {
+      "id": "catch",
+      "label": "Each catch adds exactly one point."
+    },
+    {
+      "id": "reset",
+      "label": "The green flag centers my ship and resets Score to zero."
+    }
+  ],
+  "bonusChallenges": [
+    {
+      "id": "smooth",
+      "title": "Make steering smooth.",
+      "expectedBehavior": "Hold an arrow key to glide. Release it to stop.",
+      "conceptExplanation": "A key event starts a stack when you press a key. A forever loop keeps asking whether the key is down. Lots of small steps look like smooth motion.",
+      "guidedSteps": [
+        "On Ship, remove both when key pressed stacks. Keep the green flag and go to blocks.",
+        "Snap forever below go to. Inside forever, add two separate if blocks, one below the other.",
+        "In each diamond, add key pressed? from Sensing. Choose left arrow in the first and right arrow in the second.",
+        "Put change x by −5 in the first if and change x by 5 in the second."
+      ],
+      "hints": {
+        "think": "How can Ship keep checking your fingers even when you hold a key still?",
+        "find": [
+          "Control → forever, if then",
+          "Sensing → key pressed?",
+          "Motion → go to x: y:, change x by",
+          "Events → when green flag clicked"
+        ],
+        "build": [
+          {
+            "sprite": "Ship",
+            "change": "replace",
+            "placement": "Replace the two key stacks with these checks under your existing green flag. Keep just one movement loop.",
+            "scratchblocks": "when green flag clicked\ngo to x: (0) y: (-90)\nforever\n  if <key [left arrow v] pressed?> then\n    change x by (-5)\n  end\n  if <key [right arrow v] pressed?> then\n    change x by (5)\n  end\nend"
+          }
+        ]
+      },
+      "experiment": "Compare steps of 3 and 8 in both directions. Which helps you line up with a falling star?",
+      "functionalTest": "Hold ← for a second, let go, then hold →. Check that Ship stops as soon as you let go.",
+      "difficulty": "Intermediate",
+      "programmingConcept": "Loops and sensing",
+      "requires": [],
+      "compatibility": "Use a keyboard for this upgrade. Remove both Step 1 key stacks so Ship won’t take an extra jump."
+    },
+    {
+      "id": "win",
+      "title": "Win at five.",
+      "expectedBehavior": "Star says “Five stars!” on the fifth catch and the game stops.",
+      "conceptExplanation": "Check Score just after you add a point. Only a catch can win the game.",
+      "guidedSteps": [
+        "Select Star. Find change Score by 1 inside the catch check.",
+        "Below it, add an if block. Use equals to check whether Score is 5.",
+        "Inside this new if, say Five stars! for 2 seconds, then stop all. Keep the random go to below the new if."
+      ],
+      "hints": {
+        "think": "When does the score change?",
+        "find": [
+          "Control → if then, stop all",
+          "Variables → change Score by, Score",
+          "Operators → equals, pick random",
+          "Looks → say for seconds",
+          "Motion → go to x: y:"
+        ],
+        "build": [
+          {
+            "sprite": "Star",
+            "change": "modify",
+            "placement": "Inside the catch check, insert the new if between the score change and the jump. Keep the rest of the loop.",
+            "scratchblocks": "change [Score v] by (1)\nif <(Score) = (5)> then\n  say [Five stars!] for (2) seconds\n  stop [all v]\nend\ngo to x: (pick random (-180) to (180)) y: (140)"
+          }
+        ]
+      },
+      "experiment": "Choose a different winning score and match the message to it.",
+      "functionalTest": "Catch five stars. Check that Star speaks and play stops. Press the flag to play again.",
+      "difficulty": "Intermediate",
+      "programmingConcept": "Win condition",
+      "requires": [],
+      "compatibility": "Keep one point per catch and the Score reset from Step 3."
+    },
+    {
+      "id": "shrink",
+      "title": "Shrink the ship.",
+      "expectedBehavior": "The ship gets smaller with every catch until it reaches half size.",
+      "conceptExplanation": "Use Score to calculate the size. At 2 points, 100 − 2 × 10 gives 80%. Stop updating the size after 5 points.",
+      "guidedSteps": [
+        "On Ship, add a separate green flag stack. Set size to 100%.",
+        "Add forever and an if that checks whether Score is less than 6.",
+        "Inside the if, set size to 100 minus the result of Score times 10. Nest the multiply block inside the subtraction."
+      ],
+      "hints": {
+        "think": "Which variable already counts how many stars you caught?",
+        "find": [
+          "Events → when green flag clicked",
+          "Control → forever, if then",
+          "Operators → less than, subtract, multiply",
+          "Looks → set size to",
+          "Variables → Score"
+        ],
+        "build": [
+          {
+            "sprite": "Ship",
+            "change": "add",
+            "placement": "Add a separate stack on Ship. Keep your steering and scoring code.",
+            "scratchblocks": "when green flag clicked\nset size to (100) %\nforever\n  if <(Score) < (6)> then\n    set size to ((100) - ((Score) * (10))) %\n  end\nend"
+          }
+        ]
+      },
+      "experiment": "Change 10 to 5. What size will Ship be after five catches?",
+      "functionalTest": "Catch two stars and check that Ship is at 80%. Miss one and check that it stays the same. Restart to return to 100%.",
+      "difficulty": "Intermediate",
+      "programmingConcept": "Difficulty",
+      "requires": [],
+      "compatibility": "Use one point per catch. This works with either steering method and Win at five."
+    }
+  ],
+  "completion": {
+    "buttonLabel": "Complete Project",
+    "criterion": "Build the three required challenges and test each item on the checklist. Save your own Scratch project file.",
+    "actions": [
+      "Continue to the next available project",
+      "Return to the curriculum",
+      "Try another bonus"
+    ]
+  }
+}

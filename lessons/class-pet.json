@@ -1,0 +1,426 @@
+{
+  "id": "class-pet",
+  "number": 1,
+  "unit": "programming-fundamentals",
+  "title": "Class Pet",
+  "mission": "Create an interactive pet that moves, talks, and learns new tricks.",
+  "estimatedMinutes": {
+    "min": 20,
+    "max": 30
+  },
+  "concepts": [
+    "Events",
+    "Loops",
+    "Animation"
+  ],
+  "required": true,
+  "thumbnail": {
+    "path": "projects/class-pet/assets/step-a.svg",
+    "alt": "Pip, a green gecko."
+  },
+  "demo": {
+    "scratchId": 1451284171,
+    "file": "examples/class-pet-demo.sb3",
+    "explorationPrompt": "Tap the pet, feed it, and teach it a trick. What different behaviors can you discover?",
+    "controls": [
+      "Click the green flag to start Pip walking.",
+      "Tap Pip to see its greeting in a speech bubble.",
+      "Tap Feed to give Pip a snack.",
+      "Tap Trick to teach Pip to hop. Use the red Stop button to stop the demo."
+    ],
+    "actions": [
+      {
+        "label": "Tap Pip",
+        "sprite": "Pet"
+      },
+      {
+        "label": "Feed",
+        "sprite": "Snack"
+      },
+      {
+        "label": "Trick",
+        "sprite": "Trick"
+      }
+    ]
+  },
+  "starter": {
+    "scratchId": 1451284850,
+    "file": "examples/class-pet-starter.sb3",
+    "openInstructions": "In the Scratch editor, choose File → Load from your computer and select the Class Pet starter. Select Pet in the sprite list before building.",
+    "saveInstructions": "Use File → Save to your computer and name the copy Class Pet — Your Name. Reopen your own copy when you come back. Save a new copy after each work session."
+  },
+  "requiredChallenges": [
+    {
+      "id": "talk",
+      "title": "Make your pet talk.",
+      "step": 1,
+      "expectedBehavior": "When you tap Pip on the stage, it shows a short speech bubble.",
+      "conceptExplanation": "An event starts a script when something happens. The sprite-click event runs whenever you tap this sprite.",
+      "guidedSteps": [
+        "Select Pet and open the Code tab.",
+        "Drag when this sprite clicked from Events into the workspace.",
+        "Snap a say for seconds block from Looks under the hat. Type Hi, I'm Pip! and set the time to 2 seconds."
+      ],
+      "hints": {
+        "think": "Which action should start the script? Where do you want the words to appear?",
+        "find": [
+          "Events → when this sprite clicked",
+          "Looks → say for seconds"
+        ],
+        "build": [
+          {
+            "sprite": "Pet",
+            "change": "add",
+            "placement": "Start a new script on Pet.",
+            "scratchblocks": "when this sprite clicked\nsay [Hi, I'm Pip!] for (2) seconds"
+          }
+        ]
+      },
+      "experiment": "Give your pet a greeting that sounds like it. Try a long and a short display time.",
+      "functionalTest": "Tap Pip on the stage twice, waiting for the bubble to disappear between taps. The bubble appears both times."
+    },
+    {
+      "id": "move",
+      "title": "Make your pet move.",
+      "step": 2,
+      "expectedBehavior": "The green flag starts Pip walking. It reverses when it reaches either edge.",
+      "conceptExplanation": "A forever loop runs the same blocks over and over. Each round moves Pip a little and checks for the edge.",
+      "guidedSteps": [
+        "On Pet, start a separate script with when green flag clicked.",
+        "Under the hat, set its starting position to x −140 and y 0, point it right at 90, and set rotation style to left-right.",
+        "Below those setup blocks, add a forever loop. Put move 8 steps, if on edge, bounce, and wait 0.12 seconds inside the loop in that order."
+      ],
+      "hints": {
+        "think": "What will happen if you check for the edge only once, before the pet starts walking?",
+        "find": [
+          "Events → when green flag clicked",
+          "Motion → go to x: y:, point in direction, set rotation style, move steps, if on edge, bounce",
+          "Control → forever, wait seconds"
+        ],
+        "build": [
+          {
+            "sprite": "Pet",
+            "change": "add",
+            "placement": "Start a second script. Keep the sprite-click script from Step 1.",
+            "scratchblocks": "when green flag clicked\ngo to x: (-140) y: (0)\npoint in direction (90)\nset rotation style [left-right v]\nforever\n  move (8) steps\n  if on edge, bounce\n  wait (0.12) seconds\nend"
+          }
+        ]
+      },
+      "experiment": "Try 4 steps, test the speed, and choose a speed you like. Use a positive number of steps.",
+      "functionalTest": "Click the green flag and watch Pip reverse at the right and left edges. Click Stop and check that it stops."
+    },
+    {
+      "id": "animate",
+      "title": "Make your pet come alive.",
+      "step": 3,
+      "expectedBehavior": "Pip switches between Step A and Step B while walking.",
+      "conceptExplanation": "Animation comes from showing different pictures in sequence. The wait makes each costume visible long enough for your eyes to see the change.",
+      "guidedSteps": [
+        "Select Pet and look at Step A and Step B in Costumes.",
+        "Return to Code. Find the forever loop in the green-flag script.",
+        "Snap next costume inside the loop between if on edge, bounce and wait. Keep your chosen move speed."
+      ],
+      "hints": {
+        "think": "How could the same loop make Pip move and change its pose?",
+        "find": [
+          "Looks → next costume",
+          "Control → forever, wait seconds",
+          "Motion → go to x: y:, point in direction, set rotation style, move steps, if on edge, bounce",
+          "Events → when green flag clicked"
+        ],
+        "build": [
+          {
+            "sprite": "Pet",
+            "change": "modify",
+            "placement": "Keep the Step 2 script. Add only next costume between the bounce and wait blocks.",
+            "scratchblocks": "when green flag clicked\ngo to x: (-140) y: (0)\npoint in direction (90)\nset rotation style [left-right v]\nforever\n  move (8) steps\n  if on edge, bounce\n  next costume\n  wait (0.12) seconds\nend"
+          }
+        ]
+      },
+      "experiment": "Try a longer wait, then put it back to 0.12 seconds. How did the wait affect both the walk and the animation?",
+      "functionalTest": "Click the green flag and look closely at Pip's feet. They alternate while it moves. Tap Pip to check that the greeting still works."
+    }
+  ],
+  "functionalChecklist": [
+    {
+      "id": "responds",
+      "label": "My pet responds when tapped."
+    },
+    {
+      "id": "moves",
+      "label": "My pet moves continuously."
+    },
+    {
+      "id": "bounces",
+      "label": "My pet bounces off the edges."
+    },
+    {
+      "id": "animates",
+      "label": "My pet animates while moving."
+    }
+  ],
+  "bonusChallenges": [
+    {
+      "id": "feed",
+      "title": "Feed your pet.",
+      "difficulty": "Beginner",
+      "programmingConcept": "Broadcasts",
+      "requires": [],
+      "compatibility": "Keep Pip’s walking and talking scripts. Add a new sprite for the food.",
+      "expectedBehavior": "When you tap Snack, Pip says it enjoyed the snack.",
+      "conceptExplanation": "One sprite can broadcast a message to start code in another sprite.",
+      "guidedSteps": [
+        "Choose or paint a food sprite and rename it Snack.",
+        "On Snack, add the two scripts below. In the broadcast menu, choose New message and type snack time.",
+        "Switch to Pet and add a separate when I receive script with the same message. Add a timed speech bubble."
+      ],
+      "hints": {
+        "think": "You tap Snack, but Pip should talk. How can Snack send Pet a message?",
+        "find": [
+          "Events → when this sprite clicked, broadcast, when I receive, when green flag clicked",
+          "Motion → go to x: y:",
+          "Looks → set size to %, say for seconds"
+        ],
+        "build": [
+          {
+            "sprite": "Snack",
+            "change": "add",
+            "placement": "Choose or paint a food sprite. Name it Snack. Make two stacks and create a new message called snack time.",
+            "scratchblocks": "when green flag clicked\ngo to x: (-165) y: (-125)\nset size to (50) %\n\nwhen this sprite clicked\nbroadcast [snack time v]"
+          },
+          {
+            "sprite": "Pet",
+            "change": "add",
+            "placement": "Switch to Pet. Start a new stack and choose the same snack time message.",
+            "scratchblocks": "when I receive [snack time v]\nsay [Crunch! Thanks!] for (2) seconds"
+          }
+        ]
+      },
+      "experiment": "Pick a food and write a reaction that fits it.",
+      "functionalTest": "Click the green flag, then tap Snack. Pip gives its snack response. Tapping Pip still gives its greeting."
+    },
+    {
+      "id": "trick",
+      "title": "Teach your pet a trick.",
+      "difficulty": "Beginner",
+      "programmingConcept": "Counted loops",
+      "requires": [],
+      "compatibility": "Keep Pip’s walking script. Each hop lands back at y = 0.",
+      "expectedBehavior": "When you tap Trick, Pip hops three times.",
+      "conceptExplanation": "A repeat loop runs a set number of times. Changing y moves a sprite vertically while the walk continues horizontally.",
+      "guidedSteps": [
+        "Choose or paint a star and rename it Trick.",
+        "Broadcast trick time when Trick is tapped.",
+        "On Pet, receive trick time and repeat the up-and-down motion three times."
+      ],
+      "hints": {
+        "think": "Which coordinate moves Pip up? Why do you need a wait at the top of the hop?",
+        "find": [
+          "Events → when this sprite clicked, broadcast, when I receive, when green flag clicked",
+          "Motion → go to x: y:, set y to",
+          "Looks → set size to %",
+          "Control → repeat, wait seconds"
+        ],
+        "build": [
+          {
+            "sprite": "Trick",
+            "change": "add",
+            "placement": "Choose or paint a star. Name it Trick. Make two stacks and create a new message called trick time.",
+            "scratchblocks": "when green flag clicked\ngo to x: (-55) y: (-125)\nset size to (50) %\n\nwhen this sprite clicked\nbroadcast [trick time v]"
+          },
+          {
+            "sprite": "Pet",
+            "change": "add",
+            "placement": "Switch to Pet. Start a new stack for trick time. Keep the walking loop.",
+            "scratchblocks": "when I receive [trick time v]\nrepeat (3)\n  set y to (30)\n  wait (0.18) seconds\n  set y to (0)\n  wait (0.18) seconds\nend"
+          }
+        ]
+      },
+      "experiment": "Change the height or number of hops and see which version looks funniest.",
+      "functionalTest": "Tap Trick once and count the hops. Pip returns to y 0. Tap again quickly and confirm it still finishes on the ground."
+    },
+    {
+      "id": "walk",
+      "title": "Walk your pet.",
+      "difficulty": "Intermediate",
+      "programmingConcept": "Variables",
+      "requires": [],
+      "compatibility": "If you added Sleep, keep the move block inside the awake check. The three seconds still count down during a nap.",
+      "expectedBehavior": "Tap Leash to make Pip walk faster for three seconds.",
+      "conceptExplanation": "A variable stores a value that can change while the program runs. The movement block reads the current pace each time around the loop.",
+      "guidedSteps": [
+        "Choose or paint a leash icon and rename it Leash.",
+        "Create a variable called pace for this sprite only on Pet.",
+        "Set pace to your usual speed just above forever. Drag the orange pace oval over the number in move.",
+        "Have Leash send walk time. When Pet gets the message, speed up for three seconds, then slow down."
+      ],
+      "hints": {
+        "think": "What number in the walk loop controls speed? How could one script change that number for another script?",
+        "find": [
+          "Variables → Make a Variable, set pace to, pace",
+          "Motion → go to x: y:, point in direction, set rotation style, move steps, if on edge, bounce",
+          "Looks → set size to %, next costume",
+          "Control → forever, wait seconds",
+          "Events → broadcast, when I receive, when green flag clicked, when this sprite clicked"
+        ],
+        "build": [
+          {
+            "sprite": "Pet",
+            "change": "modify",
+            "placement": "On Pet, make a variable called pace for this sprite only. Edit the Step 3 stack. Add set pace above forever and drag pace into move. Keep any Sleep blocks.",
+            "scratchblocks": "when green flag clicked\ngo to x: (-140) y: (0)\npoint in direction (90)\nset rotation style [left-right v]\nset [pace v] to (8)\nforever\n  move (pace) steps\n  if on edge, bounce\n  next costume\n  wait (0.12) seconds\nend"
+          },
+          {
+            "sprite": "Leash",
+            "change": "add",
+            "placement": "Choose or paint a leash. Name it Leash. Make two stacks and create a new message called walk time.",
+            "scratchblocks": "when green flag clicked\ngo to x: (55) y: (-125)\nset size to (50) %\n\nwhen this sprite clicked\nbroadcast [walk time v]"
+          },
+          {
+            "sprite": "Pet",
+            "change": "add",
+            "placement": "On Pet, start a new stack for walk time. If your normal speed is different, change both 8s to your speed.",
+            "scratchblocks": "when I receive [walk time v]\nset [pace v] to (14)\nwait (3) seconds\nset [pace v] to (8)"
+          }
+        ]
+      },
+      "experiment": "Try a different fast pace or a different walk time. Choose something that still lets you tap Pip.",
+      "functionalTest": "While Pip is awake and walking, tap Leash. It speeds up, then returns to normal after three seconds."
+    },
+    {
+      "id": "personality",
+      "title": "Give your pet a personality.",
+      "difficulty": "Intermediate",
+      "programmingConcept": "Random choices",
+      "requires": [],
+      "compatibility": "Change only Pip’s greeting from Step 1. Keep your other scripts.",
+      "expectedBehavior": "Tapping your pet can show one of two greetings.",
+      "conceptExplanation": "A condition chooses which branch to run. A random number can make the choice feel surprising.",
+      "guidedSteps": [
+        "On Pet, keep the sprite-click hat from Step 1 and detach its old say block.",
+        "Snap an if then else under the hat. Use pick random 1 to 2 equals 1 as the condition.",
+        "Put one timed greeting in each branch."
+      ],
+      "hints": {
+        "think": "How could you make a pet sometimes sound brave and sometimes sound shy?",
+        "find": [
+          "Control → if then else",
+          "Operators → pick random, equals",
+          "Looks → say for seconds",
+          "Events → when this sprite clicked"
+        ],
+        "build": [
+          {
+            "sprite": "Pet",
+            "change": "replace",
+            "placement": "Keep when this sprite clicked from Step 1. Remove the old say block and snap if then else in its place.",
+            "scratchblocks": "when this sprite clicked\nif <(pick random (1) to (2)) = (1)> then\n  say [Let’s explore!] for (2) seconds\nelse\n  say [Can we hide?] for (2) seconds\nend"
+          }
+        ]
+      },
+      "experiment": "Write two lines that feel like they come from the same character.",
+      "functionalTest": "Tap Pip several times, pausing for each line. Either greeting can appear and repeats are possible."
+    },
+    {
+      "id": "happiness",
+      "title": "Keep your pet happy.",
+      "difficulty": "Intermediate",
+      "programmingConcept": "Variables and timers",
+      "requires": [
+        "feed"
+      ],
+      "compatibility": "Use the snack time stack you already made. The timer keeps going during naps.",
+      "expectedBehavior": "A Happiness score drops slowly and rises when Pip is fed.",
+      "conceptExplanation": "A score is a variable. Separate scripts can update the same score when different events happen.",
+      "guidedSteps": [
+        "Finish Feed first so Pet already responds to snack time.",
+        "In Variables, make Happiness for all sprites. Check the box beside Happiness to show the score.",
+        "Add change Happiness by 1 before the existing snack speech.",
+        "Add a separate green-flag timer on Pet. Start at 3 and drop by 1 every 5 seconds only while the score is above 0."
+      ],
+      "hints": {
+        "think": "What should happen to the score if no one feeds the pet? How can you stop it at zero?",
+        "find": [
+          "Variables → Make a Variable, set Happiness to, change Happiness by, Happiness",
+          "Control → forever, wait seconds, if then",
+          "Operators → greater than",
+          "Events → when green flag clicked, when I receive",
+          "Looks → say for seconds"
+        ],
+        "build": [
+          {
+            "sprite": "Pet",
+            "change": "modify",
+            "placement": "Make a variable called Happiness for all sprites. Check its box to show the score. In Pet’s snack time stack, add change Happiness by 1 above say.",
+            "scratchblocks": "when I receive [snack time v]\nchange [Happiness v] by (1)\nsay [Crunch! Thanks!] for (2) seconds"
+          },
+          {
+            "sprite": "Pet",
+            "change": "add",
+            "placement": "Start a separate green-flag script for the score. Keep the movement script.",
+            "scratchblocks": "when green flag clicked\nset [Happiness v] to (3)\nforever\n  wait (5) seconds\n  if <(Happiness) > (0)> then\n    change [Happiness v] by (-1)\n  end\nend"
+          }
+        ]
+      },
+      "experiment": "Adjust how quickly Happiness drops to make pet care easier or more challenging.",
+      "functionalTest": "Click the green flag and check for 3. Wait until it drops, tap Snack, and check that it rises. Wait at 0 for another tick and confirm it stays at 0."
+    },
+    {
+      "id": "sleep",
+      "title": "Put your pet to sleep.",
+      "difficulty": "Advanced",
+      "programmingConcept": "State and conditions",
+      "requires": [],
+      "compatibility": "Pip can still talk, eat and do tricks during a nap.",
+      "expectedBehavior": "Tap Bed to pause Pip's walking animation. Tap it again to wake Pip and resume walking.",
+      "conceptExplanation": "A variable can act like a switch. The loop checks whether Pip is awake before moving or changing costume.",
+      "guidedSteps": [
+        "Choose or paint a bed and rename it Bed. Make a variable called awake for this sprite only on Pet.",
+        "Set awake to 1 above Pet's existing forever loop. Inside the loop, wrap move, bounce, and next costume in an if awake equals 1 block. Leave wait inside forever, below the if.",
+        "Set up Bed to broadcast nap time when tapped and add a receiver on Pet to switch awake between 1 and 0."
+      ],
+      "hints": {
+        "think": "How could you pause the walking without using Stop, so the next tap can wake Pip?",
+        "find": [
+          "Variables → Make a Variable, set awake to, awake",
+          "Control → forever, wait seconds, if then, if then else",
+          "Operators → equals",
+          "Events → broadcast, when I receive, when green flag clicked, when this sprite clicked",
+          "Motion → go to x: y:, point in direction, set rotation style, move steps, if on edge, bounce",
+          "Looks → say for seconds, set size to %, next costume"
+        ],
+        "build": [
+          {
+            "sprite": "Pet",
+            "change": "modify",
+            "placement": "On Pet, make a variable called awake for this sprite only. Edit the Step 3 stack. Add set awake and wrap move, bounce and next costume in if. Leave wait outside the if. If you added Walk, keep set pace and move pace steps.",
+            "scratchblocks": "when green flag clicked\ngo to x: (-140) y: (0)\npoint in direction (90)\nset rotation style [left-right v]\nset [awake v] to (1)\nforever\n  if <(awake) = (1)> then\n    move (8) steps\n    if on edge, bounce\n    next costume\n  end\n  wait (0.12) seconds\nend"
+          },
+          {
+            "sprite": "Bed",
+            "change": "add",
+            "placement": "Choose or paint a bed. Name it Bed. Make two stacks and create a new message called nap time.",
+            "scratchblocks": "when green flag clicked\ngo to x: (165) y: (-125)\nset size to (50) %\n\nwhen this sprite clicked\nbroadcast [nap time v]"
+          },
+          {
+            "sprite": "Pet",
+            "change": "add",
+            "placement": "Switch to Pet. Start a new stack for nap time. A 1 means awake and a 0 means asleep.",
+            "scratchblocks": "when I receive [nap time v]\nif <(awake) = (1)> then\n  set [awake v] to (0)\n  say [Zzz...] for (1) seconds\nelse\n  set [awake v] to (1)\n  say [I'm awake!] for (1) seconds\nend"
+          }
+        ]
+      },
+      "experiment": "Change the bedtime and wake-up messages to fit your pet.",
+      "functionalTest": "While Pip walks, tap Bed and watch it hold its position and costume. Tap Bed again and check that both walking and animation resume."
+    }
+  ],
+  "completion": {
+    "buttonLabel": "Complete Project",
+    "criterion": "Build the three required challenges and test each item on the checklist. Save your own Scratch project file.",
+    "actions": [
+      "Continue to the next available project",
+      "Return to the curriculum",
+      "Try another bonus"
+    ]
+  }
+}
