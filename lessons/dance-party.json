@@ -1,0 +1,137 @@
+{
+  "id": "dance-party",
+  "unit": "programming-fundamentals",
+  "title": "Dance Party",
+  "mission": "Repeat two kicks with a pause between them to make Duck dance.",
+  "estimatedMinutes": { "min": 10, "max": 15 },
+  "concepts": ["Sequence", "Timing", "Repeat"],
+  "required": false,
+  "thumbnail": {
+    "path": "projects/dance-party/assets/ready.svg",
+    "alt": "A yellow duck wearing sunglasses and a bow tie."
+  },
+  "demo": {
+    "file": "examples/dance-party-demo.sb3",
+    "explorationPrompt": "Press Start and tap the duck once. Can you clap along and count the kicks?",
+    "controls": [
+      "Press Start. Tap the duck or press Dance.",
+      "Watch for a left kick and a right kick. How many times does the pair repeat?",
+      "Press Restart to bring the duck back to the starting pose."
+    ],
+    "actions": [{ "label": "Dance", "sprite": "Duck" }]
+  },
+  "starter": {
+    "file": "examples/dance-party-starter.sb3",
+    "openInstructions": "In a fresh Scratch project, choose File → Load from your computer and select dance-party-starter.sb3. Select Duck.",
+    "saveInstructions": "Choose File → Save to your computer. Give your dance a name so you can find it again."
+  },
+  "requiredChallenges": [
+    {
+      "step": 1,
+      "id": "two-step",
+      "title": "Teach Duck two kicks.",
+      "expectedBehavior": "Tap Duck once to kick left, kick right and land on both feet.",
+      "conceptExplanation": "Scratch runs the blocks in order. A wait holds each pose long enough to see it.",
+      "guidedSteps": [
+        "Select Duck. Open Costumes and try Left, Right and Ready. Return to Code.",
+        "Start with when this sprite clicked. Snap switch costume to underneath and choose Left from its menu.",
+        "Add wait and type 0.4. Add another switch and wait pair for Right.",
+        "Finish with switch costume to Ready. Tap Duck on the stage."
+      ],
+      "hints": {
+        "think": "What would you see if the costumes changed with no pause?",
+        "find": [
+          "Events → when this sprite clicked",
+          "Looks → switch costume to",
+          "Control → wait seconds"
+        ],
+        "build": [
+          {
+            "sprite": "Duck",
+            "change": "add",
+            "placement": "Build one stack. Give each kick its own wait.",
+            "scratchblocks": "when this sprite clicked\nswitch costume to [Left v]\nwait (0.4) seconds\nswitch costume to [Right v]\nwait (0.4) seconds\nswitch costume to [Ready v]"
+          }
+        ]
+      },
+      "experiment": "Try a one-second wait after the first kick. Can a partner tell which leg stays up longer?",
+      "functionalTest": "Tap Duck once. You should see two different kicks before Duck lands."
+    },
+    {
+      "step": 2,
+      "id": "repeat",
+      "title": "Dance for six beats.",
+      "expectedBehavior": "One tap starts three pairs of kicks. Duck lands only after the last pair.",
+      "conceptExplanation": "A repeat loop runs just the blocks inside it. Two kicks repeated three times make six kicks.",
+      "guidedSteps": [
+        "Pull the last switch costume to Ready block off the bottom. Keep it nearby.",
+        "Slide repeat under the yellow click block so it wraps around both switches and both waits. Change 10 to 3.",
+        "Snap Ready below the loop, outside its arms.",
+        "Start a separate green flag stack. Add a new switch costume to Ready so the flag resets the pose."
+      ],
+      "hints": {
+        "think": "Which pose should happen only once?",
+        "find": [
+          "Control → repeat, wait seconds",
+          "Looks → switch costume to",
+          "Events → when green flag clicked"
+        ],
+        "build": [
+          {
+            "sprite": "Duck",
+            "change": "modify",
+            "placement": "Wrap the four kick blocks in your click stack.",
+            "scratchblocks": "when this sprite clicked\nrepeat (3)\n  switch costume to [Left v]\n  wait (0.4) seconds\n  switch costume to [Right v]\n  wait (0.4) seconds\nend\nswitch costume to [Ready v]"
+          },
+          {
+            "sprite": "Duck",
+            "change": "add",
+            "placement": "Build this short stack in an empty spot.",
+            "scratchblocks": "when green flag clicked\nswitch costume to [Ready v]"
+          }
+        ]
+      },
+      "experiment": "Pick a beat you can clap along to. Try changing both waits to 0.6 or 0.3 seconds.",
+      "functionalTest": "Tap once and count six kicks. Tap again and press the green flag mid-dance. Duck should stop on both feet."
+    }
+  ],
+  "functionalChecklist": [
+    { "id": "kicks", "label": "I can see three left and right pairs after one tap." },
+    { "id": "ready", "label": "Duck lands on both feet at the end and when I press the flag." }
+  ],
+  "bonusChallenges": [
+    {
+      "id": "finale",
+      "title": "Give Duck a catchphrase.",
+      "expectedBehavior": "Duck shouts a line you wrote after the last kick.",
+      "conceptExplanation": "A block below the loop runs once when all the repeats finish.",
+      "guidedSteps": [
+        "Find the bottom of your click stack, right below Ready.",
+        "Add a timed say block and type your own grand finale."
+      ],
+      "hints": {
+        "think": "Where can a line play once after the dance?",
+        "find": ["Looks → say for seconds"],
+        "build": [
+          {
+            "sprite": "Duck",
+            "change": "add",
+            "placement": "Add this block at the very bottom of the click stack.",
+            "scratchblocks": "say [Quack attack!] for (2) seconds"
+          }
+        ]
+      },
+      "experiment": "Ask a partner to invent a stage name for Duck. Work it into the line.",
+      "functionalTest": "Watch the whole routine. The speech bubble should appear only after all six kicks.",
+      "difficulty": "Easy",
+      "programmingConcept": "Ordering blocks",
+      "requires": [],
+      "compatibility": "Keep both stacks and add one block to the dance."
+    }
+  ],
+  "completion": {
+    "buttonLabel": "Complete Project",
+    "criterion": "Build both steps, test the kicks and save your dance in Scratch.",
+    "actions": ["Continue to the next available project", "Return to the curriculum", "Try another bonus"]
+  }
+}

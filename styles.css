@@ -294,3 +294,114 @@ svg { flex: none; }
   .lesson-id { display: block; }
   .lesson-id span { margin-inline: .2rem; }
 }
+
+.clip-button { justify-self: start; color: var(--accent-strong); background: var(--accent-wash); }
+.clip-dialog { width: min(66rem, 96vw); padding: 1rem; }
+.clip-dialog img { display: block; max-width: 100%; max-height: 62vh; margin: .75rem auto; }
+.clip-dialog .button-quiet { border-color: var(--border); }
+
+/* A branch is one connected path through the lessons in its unit. */
+.branch-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; text-decoration: none; }
+.branch-link:hover { text-decoration: underline; }
+.skill-map {
+  margin-top: .85rem;
+  padding: 1.35rem clamp(.85rem, 2vw, 1.6rem) 1.45rem;
+  border-radius: var(--radius);
+  background: url('./stars.svg') repeat, radial-gradient(ellipse at 55% 0, #36326e, #162447 65%, #101b36);
+  color: white;
+}
+.skill-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; }
+.skill-heading h3 { font-size: 1.5rem; letter-spacing: -.025em; }
+.skill-heading p { color: #e0e7ff; }
+.skill-path { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 1.45rem; }
+.skill-node {
+  --rim: #67e8da;
+  --sky: #cbfbf1;
+  --orb: 7.75rem;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  text-align: center;
+  padding-inline: .65rem;
+  gap: 1rem;
+}
+.skill-node:nth-child(2) { --rim: #cbabff; --sky: #f3e7ff; }
+.skill-node:nth-child(3) { --rim: #ffaccd; --sky: #ffe5ed; }
+.skill-node:last-child { --rim: #ffd272; --sky: #fff3c8; }
+.skill-node:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  top: calc(var(--orb) / 2);
+  border-top: 3px dashed #a8bfec;
+}
+.skill-art {
+  position: relative;
+  width: var(--orb);
+  height: var(--orb);
+  display: grid;
+  place-items: center;
+  background: var(--sky);
+  border: 4px solid #233059;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--rim), 0 0 26px -8px var(--rim);
+}
+.skill-art img { width: 88%; height: 88%; object-fit: contain; }
+.skill-label {
+  position: absolute;
+  bottom: -.6rem;
+  padding: .1rem .75rem;
+  background: var(--rim);
+  color: #172045;
+  border-radius: 1rem;
+  font-size: .875rem;
+  font-weight: 760;
+  white-space: nowrap;
+}
+.skill-copy { display: grid; grid-template-rows: auto 1fr auto; gap: .35rem; padding-top: .25rem; }
+.skill-copy h3 { font-size: 1.18rem; }
+.skill-goal { color: #ecf1ff; max-width: 28ch; }
+.skill-time, .skill-actions .project-status { color: #c9d6ef; font-size: .875rem; }
+.skill-actions { display: grid; gap: .45rem; justify-items: center; }
+.skill-actions .project-status[data-state=complete] { color: #7cf1be; }
+.skill-actions .button { color: #172045; background: var(--rim); min-width: 7.5rem; }
+.skill-actions .button::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.skill-actions .button:hover, .skill-actions .button:focus-visible { background: white; }
+.skill-actions .button:focus-visible { outline-color: white; }
+.skill-node:has(a:hover) .skill-art { border-color: white; }
+@media (max-width: 850px) {
+  .skill-path { grid-auto-flow: row; gap: 1.5rem; }
+  .skill-node {
+    --orb: 6.2rem;
+    grid-template-rows: auto;
+    grid-template-columns: var(--orb) 1fr auto;
+    padding: 0;
+    text-align: left;
+    align-items: center;
+    justify-items: start;
+  }
+  .skill-copy { padding: 0; }
+  .skill-goal { max-width: none; }
+  .skill-label { padding-inline: .45rem; }
+  .skill-node:not(:last-child)::before {
+    left: calc(var(--orb) / 2);
+    top: 50%;
+    height: calc(100% + 1.5rem);
+    width: 0;
+    border-top: 0;
+    border-left: 3px dashed #a8bfec;
+  }
+}
+@media (max-width: 580px) {
+  .skill-map { margin-inline: -.65rem; }
+  .skill-node { --orb: 4.6rem; grid-template-columns: var(--orb) 1fr; gap: .4rem .85rem; }
+  .skill-actions { grid-column: 2; display: flex; flex-wrap: wrap; gap: .3rem .65rem; }
+  .skill-actions .button { min-width: 0; }
+  .skill-actions .project-status { display: none; }
+  .skill-copy h3 { font-size: 1.1rem; }
+  .skill-label { white-space: normal; text-align: center; line-height: 1.1; padding-block: .22rem; }
+  .skill-art { align-self: start; margin-top: .25rem; }
+  .skill-node:not(:last-child)::before { top: calc(var(--orb) / 2); }
+}

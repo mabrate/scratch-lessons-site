@@ -37,6 +37,28 @@ function blockFinder(challenge, id) {
   return { button, panel };
 }
 
+function editorClip(clip) {
+  const open = el('button', { class: 'button clip-button', type: 'button', 'aria-haspopup': 'dialog' },
+    'Watch: ' + clip.title);
+  const close = el('button', { class: 'button button-quiet', type: 'button' }, 'Close');
+  const replay = el('button', { class: 'button button-primary', type: 'button' }, icon('restart'), 'Replay');
+  const image = el('img', { alt: clip.alt });
+  const dialog = el('dialog', { class: 'starter-dialog clip-dialog', 'aria-label': clip.title },
+    el('div', { class: 'panel-heading' }, el('h2', {}, clip.title), close), image, replay);
+  // Load on request only. Assigning src again restarts the single-play GIF.
+  function play() {
+    image.src = clip.file;
+  }
+  open.addEventListener('click', () => {
+    dialog.showModal();
+    play();
+  });
+  replay.addEventListener('click', play);
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => image.removeAttribute('src'));
+  return [open, dialog];
+}
+
 function challengeCard(challenge, { bonus = false, bonusTitles, onChange }) {
   const prefix = bonus ? 'bonus' : 'challenge';
   const titleId = prefix + '-title-' + challenge.id;
@@ -68,7 +90,10 @@ function challengeCard(challenge, { bonus = false, bonusTitles, onChange }) {
     el('p', { class: bonus ? 'compatibility' : 'challenge-goal' },
       bonus ? challenge.compatibility : challenge.expectedBehavior),
     el('p', {}, challenge.conceptExplanation), list('ol', challenge.guidedSteps),
+    ...(challenge.clip ? editorClip(challenge.clip) : []),
     code,
+    challenge.exampleFile && el('a', { href: challenge.exampleFile, download: true, class: 'button button-quiet' },
+      icon('download'), 'Download example for Scratch'),
     el('div', { class: 'challenge-note experiment' }, el('strong', {}, 'Make it yours'), el('p', {}, challenge.experiment)),
     el('div', { class: 'challenge-note function-test' }, el('strong', {}, 'Test it'), el('p', {}, challenge.functionalTest)),
   );
@@ -172,10 +197,13 @@ export function lessonWork(lesson, progress, next) {
   const requiredSection = el('section', { id: 'challenges', 'aria-labelledby': 'required-heading' },
     el('div', { class: 'section-heading' }, el('h2', { id: 'required-heading' }, 'Required challenges'), count),
     el('div', { class: 'challenge-stack' }, ...required.map(item => item.node)));
+  const bonusIntro = bonuses.length === 1
+    ? 'Try this extra challenge or invent your own twist.'
+    : 'Pick any upgrade. Tap its title for instructions or show the code blocks. Check the box after you test it.';
   const bonusSection = el('section', { id: 'bonus-challenges', 'aria-labelledby': 'bonus-heading' },
     el('div', { class: 'section-heading' }, el('h2', { id: 'bonus-heading' }, 'Make It Your Own'),
       el('span', { class: 'optional' }, 'Optional')),
-    el('p', { class: 'bonus-intro' }, 'Pick any upgrade. Tap its title for instructions or show the code blocks. Check the box after you test it.'),
+    el('p', { class: 'bonus-intro' }, lesson.bonusIntro ?? bonusIntro),
     el('div', { class: 'bonus-grid' }, ...bonuses.map(item => item.node)));
   const completion = el('section', { class: 'panel completion-panel', 'aria-labelledby': 'finish-heading' },
     el('h2', { id: 'finish-heading' }, 'Finish your project'),

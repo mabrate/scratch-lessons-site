@@ -5,13 +5,20 @@ import { neighborLinks, timeLabel } from './navigation.js';
 import { connectReference } from './reference.js';
 import { projectProgress, watchProgress } from './progress.js';
 
-function intro(lesson, unit, previous, next) {
-  const number = String(lesson.number).padStart(2, '0');
+function intro(lesson, unit, previous, next, step) {
+  const number = lesson.number && 'Project ' + String(lesson.number).padStart(2, '0');
+  const location = step
+    ? el('a', { class: 'branch-link', href: './#' + unit.id }, icon('left'), unit.branch.title)
+    : unit.title;
+  let label = number;
+  if (step) label = step.position === step.total
+    ? number + ' · Final project'
+    : 'Skill ' + step.position + ' of ' + (step.total - 1);
   const duration = timeLabel(lesson.estimatedMinutes);
   const concepts = lesson.concepts.map(concept => el('li', {}, concept));
   return el('header', { class: 'lesson-intro' },
     el('div', { class: 'lesson-overline' },
-      el('p', { class: 'lesson-id' }, 'Project ' + number, el('span', { 'aria-hidden': 'true' }, '·'), unit),
+      el('p', { class: 'lesson-id' }, location, el('span', { 'aria-hidden': 'true' }, '·'), label),
       neighborLinks(previous, next)),
     el('h1', {}, lesson.title),
     el('p', { class: 'mission' }, lesson.mission),
@@ -58,7 +65,7 @@ export async function showLesson(root, catalog, project) {
   const index = catalog.projects.indexOf(project);
   const previous = catalog.projects[index - 1];
   const next = catalog.projects[index + 1];
-  const unit = catalog.units.find(item => item.id === lesson.unit).title;
+  const unit = catalog.units.find(item => item.id === lesson.unit);
 
   const progress = projectProgress(lesson.id, project.requiredIds, project.testIds);
   progress.visit();
@@ -66,10 +73,19 @@ export async function showLesson(root, catalog, project) {
   root.addEventListener('keyup', event => {
     if (event.key === ' ' && event.target.matches('summary, button, input')) event.stopPropagation();
   });
+  if (lesson.workshop) {
+    const { workshop } = await import('./workshop.js');
+    const work = workshop(lesson, progress, next);
+    root.replaceChildren(intro(lesson, unit, previous, next, project.branchStep), work.panel);
+    watchProgress(work.refresh);
+    connectReference(document.querySelector('.reference-link'), work.stop);
+    work.start();
+    return;
+  }
   const demo = demoPanel(lesson);
   const work = lessonWork(lesson, progress, next);
   watchProgress(work.refresh);
-  root.replaceChildren(intro(lesson, unit, previous, next), starterPanel(lesson),
+  root.replaceChildren(intro(lesson, unit, previous, next, project.branchStep), starterPanel(lesson),
     el('div', { class: 'lesson-layout' }, demo.panel, work.panel));
   for (const link of document.querySelectorAll('.section-link')) link.hidden = false;
   const reference = document.querySelector('.reference-link');

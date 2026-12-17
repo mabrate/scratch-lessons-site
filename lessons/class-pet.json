@@ -3,7 +3,7 @@
   "number": 1,
   "unit": "programming-fundamentals",
   "title": "Class Pet",
-  "mission": "Create an interactive pet that moves, talks, and learns new tricks.",
+  "mission": "Make a pet walk and talk, then choose a trick or invent your own.",
   "estimatedMinutes": {
     "min": 20,
     "max": 30
@@ -52,6 +52,11 @@
   "requiredChallenges": [
     {
       "id": "talk",
+      "clip": {
+        "file": "clips/snap-blocks.gif",
+        "title": "Snap two blocks together",
+        "alt": "Drag the sprite click block from Events, then slide the timed say block from Looks under it until it snaps in place."
+      },
       "title": "Make your pet talk.",
       "step": 1,
       "expectedBehavior": "When you tap Pip on the stage, it shows a short speech bubble.",
@@ -76,7 +81,7 @@
           }
         ]
       },
-      "experiment": "Give your pet a greeting that sounds like it. Try a long and a short display time.",
+      "experiment": "Name your pet. What would a shy dragon or a hungry gecko say? Write your own greeting.",
       "functionalTest": "Tap Pip on the stage twice, waiting for the bubble to disappear between taps. The bubble appears both times."
     },
     {
@@ -137,7 +142,7 @@
           }
         ]
       },
-      "experiment": "Try a longer wait, then put it back to 0.12 seconds. How did the wait affect both the walk and the animation?",
+      "experiment": "Try a longer wait like the pause between Duck’s kicks. For a brand-new creature, draw ears or wings on both costumes. Keep the feet in different poses.",
       "functionalTest": "Click the green flag and look closely at Pip's feet. They alternate while it moves. Tap Pip to check that the greeting still works."
     }
   ],
@@ -159,6 +164,7 @@
       "label": "My pet animates while moving."
     }
   ],
+  "bonusIntro": "Choose a trick below or invent one. What if a tap made your pet chirp, a star started a dance, or touching a snack changed its color? See if a friend can discover your trick.",
   "bonusChallenges": [
     {
       "id": "feed",
@@ -196,7 +202,7 @@
           }
         ]
       },
-      "experiment": "Pick a food and write a reaction that fits it.",
+      "experiment": "Invent a snack and write a reaction that fits it. For a challenge, add the drag mode from Feed the Monster. Can you make Snack change color only while it touches Pet?",
       "functionalTest": "Click the green flag, then tap Snack. Pip gives its snack response. Tapping Pip still gives its greeting."
     },
     {

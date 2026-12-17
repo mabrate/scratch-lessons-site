@@ -1,0 +1,133 @@
+{
+  "id": "hatch-an-egg",
+  "unit": "programming-fundamentals",
+  "title": "Hatch an Egg",
+  "mission": "Use a click to switch costumes and hatch a chirping chick.",
+  "estimatedMinutes": { "min": 10, "max": 15 },
+  "concepts": ["Events", "Costumes", "Sound"],
+  "required": false,
+  "thumbnail": {
+    "path": "projects/hatch-an-egg/assets/chick.svg",
+    "alt": "A teal chick peeking out of a speckled shell."
+  },
+  "demo": {
+    "file": "examples/hatch-an-egg-demo.sb3",
+    "explorationPrompt": "Press Start, then tap the egg. What does Restart do to the chick?",
+    "controls": [
+      "Press Start to put the egg in the nest.",
+      "Tap the egg or press Hatch the egg to meet the chick.",
+      "Press Restart to hide the chick again."
+    ],
+    "actions": [
+      { "label": "Hatch the egg", "sprite": "Egg" }
+    ]
+  },
+  "starter": {
+    "file": "examples/hatch-an-egg-starter.sb3",
+    "openInstructions": "Download the starter. Open Scratch online or the Scratch app. Start a new project so your other work stays safe. Choose File → Load from your computer, then open hatch-an-egg-starter.sb3 from Downloads.",
+    "saveInstructions": "Choose File → Save to your computer to keep your work. Give the copy a name you’ll remember. Next time, load your saved copy the same way."
+  },
+  "requiredChallenges": [
+    {
+      "step": 1,
+      "id": "hatch",
+      "title": "Wake up the chick.",
+      "expectedBehavior": "Tap the egg to see a chick and hear a peep.",
+      "conceptExplanation": "A sprite is a character. Its costumes are different pictures of that same character. You’ll change the picture when someone taps it.",
+      "guidedSteps": [
+        "Select Egg below the stage in Scratch. Choose the Code tab.",
+        "Open yellow Events. Drag when this sprite clicked into the empty coding area.",
+        "Open purple Looks. Find the switch costume block. Drag it just below the yellow block until it snaps on. Choose Chick from its menu.",
+        "Open pink Sound. Snap start sound under the purple block. Choose Peep."
+      ],
+      "hints": {
+        "think": "What should happen when your friend taps Egg?",
+        "find": [
+          "Events → when this sprite clicked",
+          "Looks → switch costume to",
+          "Sound → start sound"
+        ],
+        "build": [
+          {
+            "sprite": "Egg",
+            "change": "add",
+            "placement": "Snap these three blocks together.",
+            "scratchblocks": "when this sprite clicked\nswitch costume to [Chick v]\nstart sound [Peep v]"
+          }
+        ]
+      },
+      "experiment": "Select Costumes and add a spot to Shell with the brush. Return to Code.",
+      "functionalTest": "Tap the egg on the stage. Does a chick pop out? If the chick is already out, try Step 2."
+    },
+    {
+      "step": 2,
+      "id": "reset",
+      "title": "Put the chick back inside.",
+      "expectedBehavior": "Press the green flag to get the egg ready for another friend.",
+      "conceptExplanation": "An event starts a stack of blocks. The flag and the tap each need their own stack.",
+      "guidedSteps": [
+        "Stay on Egg. Drag when green flag clicked to an empty spot beside your first stack.",
+        "Snap a new switch costume to block under the flag. Choose Shell."
+      ],
+      "hints": {
+        "think": "Which picture should your friend see first?",
+        "find": [
+          "Events → when green flag clicked",
+          "Looks → switch costume to"
+        ],
+        "build": [
+          {
+            "sprite": "Egg",
+            "change": "add",
+            "placement": "Start a separate stack. Keep the tap stack.",
+            "scratchblocks": "when green flag clicked\nswitch costume to [Shell v]"
+          }
+        ]
+      },
+      "experiment": "Add a silly detail to the Chick costume for your friend to discover.",
+      "functionalTest": "Tap the flag above the stage, then tap the egg. Try the same two taps again."
+    }
+  ],
+  "functionalChecklist": [
+    { "id": "two-costumes", "label": "The flag shows the shell and tapping it reveals the chick." },
+    { "id": "sound", "label": "I hear Peep when I tap. On mute, I checked that start sound Peep is snapped on." }
+  ],
+  "bonusChallenges": [
+    {
+      "id": "first-words",
+      "title": "Give your chick its first words.",
+      "difficulty": "Easy",
+      "programmingConcept": "Speech",
+      "expectedBehavior": "The chick asks for a snack as soon as it hatches.",
+      "compatibility": "Keep both stacks. Add one block to the tap stack.",
+      "conceptExplanation": "Scratch runs the blocks in a stack from top to bottom.",
+      "guidedSteps": [
+        "Find say Hello! for 2 seconds in Looks. Snap it under start sound Peep.",
+        "Tap the word Hello! and type a snack request."
+      ],
+      "hints": {
+        "think": "Should the shell or the chick do the talking?",
+        "find": ["Looks → say for seconds"],
+        "build": [
+          {
+            "sprite": "Egg",
+            "change": "add",
+            "placement": "Snap this block under start sound Peep.",
+            "scratchblocks": "say [Waffles, please!] for (2) seconds"
+          }
+        ]
+      },
+      "experiment": "What’s the weirdest snack your chick could ask for?",
+      "functionalTest": "Press the flag and tap the egg. The chick’s words should disappear after two seconds."
+    }
+  ],
+  "completion": {
+    "buttonLabel": "Complete Project",
+    "criterion": "Build both stacks, test your egg and save your own Scratch file.",
+    "actions": [
+      "Continue to the next available project",
+      "Return to the curriculum",
+      "Try another bonus"
+    ]
+  }
+}

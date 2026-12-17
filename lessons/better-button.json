@@ -1,0 +1,148 @@
+{
+  "id": "better-button",
+  "number": 4,
+  "unit": "circuits-and-physical-computing",
+  "title": "Build a Better Button",
+  "mission": "Design a springy arcade button for a partner. Can they play Firefly Flash without touching the keyboard?",
+  "estimatedMinutes": {
+    "min": 40,
+    "max": 50
+  },
+  "concepts": [
+    "Circuits",
+    "Switches",
+    "Prototyping"
+  ],
+  "required": true,
+  "workshop": true,
+  "thumbnail": {
+    "path": "projects/better-button/button.svg",
+    "alt": "Two separate foil strips between wide cardstock springs."
+  },
+  "demo": {
+    "file": "examples/firefly-flash-demo.sb3",
+    "explorationPrompt": "Start a round, wait for GO! and press your cardboard button. Try to beat your time.",
+    "controls": [
+      "Click Start. Leave this game selected.",
+      "Press the real button once at GO! The on-screen Space button also works.",
+      "Click Restart between rounds."
+    ],
+    "actions": [
+      {
+        "label": "Space",
+        "key": "space",
+        "sprite": "Firefly"
+      }
+    ]
+  },
+  "materials": [
+    "2 cardboard squares, about 12 × 12 cm",
+    "2 wide cardstock strips, 8 × 12 cm each",
+    "2 foil strips for the base, 4 × 8 cm each",
+    "1 foil square for the lid, 5 × 5 cm",
+    "Masking tape",
+    "Makey Makey Classic, USB cable and 2 alligator leads",
+    "A computer that accepts a USB keyboard"
+  ],
+  "requiredChallenges": [
+    {
+      "id": "plan",
+      "tab": "Plan",
+      "title": "Who will press it?",
+      "goal": "Build a switch that springs back up after every press.",
+      "steps": [
+        "Ask your partner to show how they want to press. One finger, two fingers or a whole hand?",
+        "Sketch two possible button tops on scrap cardboard. Choose one together.",
+        "Gather the materials below. Use pre-cut pieces or ask for help cutting the cardboard."
+      ],
+      "tip": "Both wires stay on the base. Press the lid to lower a third piece of foil across the gap. Let go and the two wide springs lift the bridge away.",
+      "check": "We chose a design for our player."
+    },
+    {
+      "id": "wire",
+      "tab": "Circuit",
+      "title": "Make Space happen",
+      "goal": "Make a temporary bridge between two separate contacts.",
+      "steps": [
+        "Connect SPACE and EARTH in the diagram. Try foil, then dry cardstock. Change Activity to Button test. Press and release the lid. What breaks the connection?",
+        "Plug in the Makey Makey with its USB cable. Clip one lead to SPACE and the other to any EARTH hole on the bottom row. Wire colors can vary.",
+        "Select the live tester. Hold the free ends by their covers. Tap the two metal jaws together once, then separate them. Look for one press and a release.",
+        "Keep the jaws apart. Briefly touch both with a loose piece of foil, then lift it away. What happens if you try dry cardstock instead?"
+      ],
+      "tip": "Foil conducts electricity. If both clips stay on the same sheet, Space stays down. Your switch needs two separate contacts and a bridge that lifts away.",
+      "check": "We tested the clips and compared foil with cardstock."
+    },
+    {
+      "id": "pads",
+      "tab": "Foil",
+      "title": "Two strips below, one bridge above",
+      "goal": "Leave a narrow line of bare cardboard between the two base strips.",
+      "steps": [
+        "Set both squares flat with their inside faces up. Pick one for the base.",
+        "Run a foil strip straight in from the middle of the top edge of the base. Run a second strip in from the bottom edge. Leave about 5 mm of bare cardboard between their inner ends.",
+        "Leave about 2 cm sticking out at each outer edge for clips. Tape along the sides. Keep foil bare near the gap and on both tabs.",
+        "Center the foil square on the underside of the lid. Tape just its edges. When the lid comes down, the square must overlap both strips."
+      ],
+      "tip": "Check the base by itself. The strips must stay apart even when you press. The lid carries only the foil bridge. It gets no wires.",
+      "check": "We see a gap between the base strips and a separate foil bridge on the lid."
+    },
+    {
+      "id": "fold",
+      "tab": "Springs",
+      "title": "Fold two wide springs",
+      "goal": "The wide folds steady the lid so it moves up and down without sliding sideways.",
+      "steps": [
+        "Take one 8 × 12 cm cardstock strip. Starting at a wide end, mark six equal panels, each 2 cm long. Each fold runs across the full 8 cm width.",
+        "Fold along the first line. Turn the strip over for the next fold. Alternate back and forth like a paper fan.",
+        "Leave the first and last panels flat for attaching to the cardboard. Open the four middle panels into a zigzag.",
+        "Fold the second strip the same way. Stand both springs side by side, press and release. Adjust the folds until both tops line up."
+      ],
+      "tip": "Each folded spring should have a long, narrow footprint, about 8 × 2 cm. The long edges will run from top to bottom along the sides of the base.",
+      "check": "Our two wide springs return to the same height."
+    },
+    {
+      "id": "build",
+      "tab": "Assemble",
+      "title": "Attach both springs and test",
+      "goal": "The lid should touch both base strips only while you press.",
+      "steps": [
+        "Clip SPACE to the top foil tab on the base. Clip EARTH to the bottom tab. Select the live tester. With the lid off, check that Space is released.",
+        "Briefly lay the lid foil-side down on the base. Press the center, then lift the lid. Check for a press and release before attaching the springs.",
+        "Tape the bottom tab of one wide spring along the left side of the base and the other along the right. Keep them parallel and clear of the foil.",
+        "Put small loops of masking tape on both top tabs. Center the lid with the bridge facing down. Press along the left and right sides to attach the tabs to the underside. Keep the folds free.",
+        "Reset the tester. Press the center and let go three times. Look for three presses and a final release."
+      ],
+      "tip": "The base strips never touch each other. Pressing connects them through the bridge. Releasing lifts the bridge and opens the circuit.",
+      "check": "Both springs are attached to both boards. We tested three presses and releases."
+    },
+    {
+      "id": "play",
+      "tab": "Play",
+      "title": "Can your partner improve it?",
+      "goal": "Give the button to your partner and watch them play three rounds.",
+      "steps": [
+        "Click Start with the mouse. Wait for GO! before pressing. Click Restart after each round.",
+        "Ask your partner what felt awkward. Did the button slide, miss a press or stay down?",
+        "Change one thing. Try a wider press target, adjust one spring or tape the base to the desk.",
+        "Play three more rounds. Compare missed or extra presses before and after. Explain which change helped your partner."
+      ],
+      "tip": "Your button closes a circuit. Makey Makey sends Space. Scratch checks the game rule and shows a time. The same input works in your saved Lesson 3 project.",
+      "check": "We made one change based on feedback and tested it again."
+    }
+  ],
+  "functionalChecklist": [
+    {
+      "id": "single",
+      "label": "One press sends one Space. Letting go releases it."
+    },
+    {
+      "id": "explain",
+      "label": "I can explain how the lid bridges the gap without a wire."
+    },
+    {
+      "id": "feedback",
+      "label": "I can describe what my partner needed and what we changed."
+    }
+  ],
+  "bonusChallenges": []
+}

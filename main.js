@@ -30,6 +30,7 @@ async function main() {
   if (id === null) {
     const { curriculum } = await import('./curriculum.js');
     root.replaceChildren(curriculum(catalog));
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
     return;
   }
 

@@ -85,9 +85,13 @@ export function demoPanel(lesson) {
       flag.disabled = false;
       restart.disabled = false;
       fullscreen.disabled = false;
+      const spaceAction = actions.find(action => action.key === 'space');
+      const actionRow = spaceAction?.button.parentElement;
       function start() {
         runner.greenFlag();
         setRunning(true, 'Playing');
+        // Let the next Space press play the game without reactivating Start.
+        spaceAction?.button.focus({ preventScroll: true });
       }
       flag.addEventListener('click', start);
       restart.addEventListener('click', start);
@@ -107,6 +111,12 @@ export function demoPanel(lesson) {
       // Scaffolding handles keys on the document body, but Start keeps focus.
       panel.addEventListener('keydown', event => {
         if (stage.dataset.playing !== 'true' || event.altKey || event.metaKey || event.ctrlKey) return;
+        if (event.key === ' ' && event.target === spaceAction?.button) {
+          event.preventDefault();
+          event.stopPropagation();
+          if (!event.repeat) spaceAction.button.click();
+          return;
+        }
         const key = { ArrowLeft: 'left arrow', ArrowRight: 'right arrow' }[event.key];
         if (!key || !actions.some(action => action.key === key)) return;
         event.preventDefault();
@@ -122,7 +132,14 @@ export function demoPanel(lesson) {
         }
       });
       document.addEventListener('fullscreenchange', () => {
-        fullscreen.lastElementChild.textContent = document.fullscreenElement === group ? 'Exit fullscreen' : 'Fullscreen';
+        const expanded = document.fullscreenElement === group;
+        fullscreen.lastElementChild.textContent = expanded ? 'Exit fullscreen' : 'Fullscreen';
+        // Controls outside the fullscreen element cannot receive focus.
+        if (spaceAction) {
+          if (expanded) toolbar.insertBefore(spaceAction.button, fullscreen);
+          else actionRow.append(spaceAction.button);
+          if (stage.dataset.playing === 'true') spaceAction.button.focus({ preventScroll: true });
+        }
         runner.relayout();
       });
       const resize = new ResizeObserver(() => runner.relayout());

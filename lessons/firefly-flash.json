@@ -1,0 +1,243 @@
+{
+  "id": "firefly-flash",
+  "number": 3,
+  "unit": "game-mechanics",
+  "title": "Firefly Flash",
+  "mission": "Wait for the glow, hit Space and try to beat your best reaction time in three rounds.",
+  "estimatedMinutes": {
+    "min": 25,
+    "max": 35
+  },
+  "concepts": [
+    "Random waits",
+    "Timer",
+    "Game rules"
+  ],
+  "required": true,
+  "thumbnail": {
+    "path": "projects/firefly-flash/assets/bright.svg",
+    "alt": "A firefly with a glowing yellow tail."
+  },
+  "demo": {
+    "file": "examples/firefly-flash-demo.sb3",
+    "explorationPrompt": "Can you beat your first time? Press early once to see the penalty. The demo uses the milliseconds bonus.",
+    "controls": [
+      "Press Start. Wait for the tail to light up and GO! to appear.",
+      "Press Space or tap the on-screen Space button. Lower times are faster.",
+      "Press Restart for each new round. Remember the lowest of three times."
+    ],
+    "actions": [
+      {
+        "label": "Space",
+        "sprite": "Firefly",
+        "key": "space"
+      }
+    ]
+  },
+  "starter": {
+    "file": "examples/firefly-flash-starter.sb3",
+    "openInstructions": "In a fresh Scratch project, choose File → Load from your computer and select firefly-flash-starter.sb3. Select Firefly. Use a keyboard for your own game.",
+    "saveInstructions": "Choose File → Save to your computer. Keep your game for the next lesson, when you’ll build a real button to play it."
+  },
+  "requiredChallenges": [
+    {
+      "id": "cue",
+      "title": "Surprise the player.",
+      "expectedBehavior": "The firefly waits in the dark, then lights up at a time you can’t predict.",
+      "conceptExplanation": "A fixed wait lets players count down. A random wait makes them watch for the flash.",
+      "guidedSteps": [
+        "Select Firefly. Start a green flag stack. Switch to Dim and say Wait... using the say block without seconds.",
+        "Drag pick random into the number in wait. Set the range to 2 through 5 seconds.",
+        "Switch to Bright and say GO! Leave the light on."
+      ],
+      "hints": {
+        "think": "What would happen if the wait were always three seconds?",
+        "find": [
+          "Events → when green flag clicked",
+          "Looks → switch costume to, say",
+          "Control → wait seconds",
+          "Operators → pick random"
+        ],
+        "build": [
+          {
+            "sprite": "Firefly",
+            "change": "add",
+            "placement": "Make one stack on Firefly.",
+            "scratchblocks": "when green flag clicked\nswitch costume to [Dim v]\nsay [Wait...]\nwait (pick random (2) to (5)) seconds\nswitch costume to [Bright v]\nsay [GO!]"
+          }
+        ]
+      },
+      "experiment": "Play with the sound off. Can your partner tell when to press just by looking?",
+      "functionalTest": "Press the flag several times, letting each round finish. Look for the tail and the word GO! to change together.",
+      "step": 1
+    },
+    {
+      "id": "time",
+      "title": "Race the clock.",
+      "expectedBehavior": "Press Space after the flash to see how many seconds you took. A smaller number is faster.",
+      "conceptExplanation": "The timer runs all the time. Reset it at GO! so the random wait doesn’t count.",
+      "guidedSteps": [
+        "Snap reset timer under say GO! at the bottom of your flag stack.",
+        "In an empty spot, start a separate when space key pressed stack.",
+        "Drag the blue timer oval into a say block in place of Hello! Use say without seconds."
+      ],
+      "hints": {
+        "think": "Should the clock start at the flag or at the flash?",
+        "find": [
+          "Sensing → reset timer, timer",
+          "Events → when key pressed",
+          "Looks → say"
+        ],
+        "build": [
+          {
+            "sprite": "Firefly",
+            "change": "modify",
+            "placement": "Keep the top of Step 1. Here are just the last two blocks.",
+            "scratchblocks": "say [GO!]\nreset timer"
+          },
+          {
+            "sprite": "Firefly",
+            "change": "add",
+            "placement": "Start a second stack on the same sprite.",
+            "scratchblocks": "when [space v] key pressed\nsay (timer)"
+          }
+        ]
+      },
+      "experiment": "Press Space before GO! or press it twice. What rule does your game need?",
+      "functionalTest": "Wait about one second after GO! before pressing Space. Your number should be close to 1. Try a faster round.",
+      "step": 2
+    },
+    {
+      "id": "fair",
+      "title": "Make the first press count.",
+      "expectedBehavior": "An early press loses the round. A second press can’t change the result.",
+      "conceptExplanation": "A variable can hold words, too. Round remembers whether the game is waiting, ready or finished.",
+      "guidedSteps": [
+        "In Variables, choose Make a Variable. Name it Round. Leave its box checked while testing so you can see the word change.",
+        "In the flag stack, set Round to wait at the top and to go after reset timer. Type the words into the white boxes.",
+        "Under the Space hat, add stop and choose other scripts in sprite. This cancels the countdown if you press early.",
+        "Add two separate if blocks. Use the green equals block and the orange Round oval. If Round is wait, say Too soon! If it is go, move your timer answer inside.",
+        "Below both if blocks, set Round to done. Now neither test matches another press."
+      ],
+      "hints": {
+        "think": "What should happen when Round already says done?",
+        "find": [
+          "Variables → Make a Variable, set Round to, Round",
+          "Control → stop, if then",
+          "Operators → equals",
+          "Looks → say",
+          "Sensing → timer, reset timer"
+        ],
+        "build": [
+          {
+            "sprite": "Firefly",
+            "change": "modify",
+            "placement": "Add the two orange blocks to your flag stack.",
+            "scratchblocks": "when green flag clicked\nset [Round v] to [wait]\nswitch costume to [Dim v]\nsay [Wait...]\nwait (pick random (2) to (5)) seconds\nswitch costume to [Bright v]\nsay [GO!]\nreset timer\nset [Round v] to [go]"
+          },
+          {
+            "sprite": "Firefly",
+            "change": "modify",
+            "placement": "Rebuild the Space stack under its existing hat. The last orange block goes outside both if blocks.",
+            "scratchblocks": "when [space v] key pressed\nstop [other scripts in sprite v]\nif <(Round) = [wait]> then\n  say [Too soon!]\nend\nif <(Round) = [go]> then\n  say (timer)\nend\nset [Round v] to [done]"
+          }
+        ]
+      },
+      "experiment": "Ask a partner to try three rounds. Watch for a confusing moment, change one cue and retest.",
+      "functionalTest": "Press early. Wait six seconds. Too soon! should stay. Restart, wait for GO! and press twice. Only the first time should count.",
+      "step": 3
+    }
+  ],
+  "functionalChecklist": [
+    {
+      "id": "cue",
+      "label": "The tail lights up after a surprise wait."
+    },
+    {
+      "id": "early",
+      "label": "An early press ends the round with Too soon!"
+    },
+    {
+      "id": "first",
+      "label": "After GO! my first press gives a time that stays put."
+    },
+    {
+      "id": "again",
+      "label": "The flag starts a fresh round. I compared three times."
+    }
+  ],
+  "bonusChallenges": [
+    {
+      "id": "milliseconds",
+      "title": "Show milliseconds.",
+      "expectedBehavior": "Read a whole number like 325 ms, just like the demo.",
+      "conceptExplanation": "One second equals 1,000 milliseconds. Multiply first, then round to a whole number.",
+      "guidedSteps": [
+        "Inside the go check, replace just the timer answer.",
+        "Put timer times 1000 inside round. Join that number to a space followed by ms."
+      ],
+      "hints": {
+        "think": "How many milliseconds are in half a second?",
+        "find": [
+          "Looks → say",
+          "Operators → join, round, multiply",
+          "Sensing → timer"
+        ],
+        "build": [
+          {
+            "sprite": "Firefly",
+            "change": "replace",
+            "placement": "Replace only say timer inside the second if.",
+            "scratchblocks": "say (join (round ((timer) * (1000))) [ ms])"
+          }
+        ]
+      },
+      "experiment": "Have your partner try to land close to 500 ms.",
+      "functionalTest": "Wait roughly one second after the flash. Expect about 1000 ms.",
+      "difficulty": "Intermediate",
+      "programmingConcept": "Units and rounding",
+      "requires": [],
+      "compatibility": "Keep both checks from Step 3. Change only the answer for a valid press."
+    },
+    {
+      "id": "jump",
+      "title": "Make the signal jump.",
+      "expectedBehavior": "Each round starts in a different spot.",
+      "conceptExplanation": "Random numbers can choose a location as well as a delay.",
+      "guidedSteps": [
+        "Insert a go to block right after switch costume to Dim.",
+        "Put pick random in x. Leave y at 10 so the speech bubble stays in view."
+      ],
+      "hints": {
+        "think": "Which coordinate moves the firefly sideways?",
+        "find": [
+          "Motion → go to x: y:",
+          "Operators → pick random"
+        ],
+        "build": [
+          {
+            "sprite": "Firefly",
+            "change": "add",
+            "placement": "Insert this one block in your flag stack above say Wait...",
+            "scratchblocks": "go to x: (pick random (-115) to (115)) y: (10)"
+          }
+        ]
+      },
+      "experiment": "Ask a partner if moving the signal makes the game more fun or harder to read.",
+      "functionalTest": "Play several rounds. The starting position changes but the timer still starts at GO!",
+      "difficulty": "Easy",
+      "programmingConcept": "Coordinates",
+      "requires": [],
+      "compatibility": "Keep both scripts. This works with seconds or milliseconds."
+    }
+  ],
+  "completion": {
+    "buttonLabel": "Complete Project",
+    "criterion": "Build the three required challenges and test each item on the checklist. Save your own Scratch project file.",
+    "actions": [
+      "Continue to the next available project",
+      "Return to the curriculum",
+      "Try another bonus"
+    ]
+  }
+}

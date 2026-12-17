@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="216" height="216" viewBox="0 0 216 216">
+  <g stroke="#412767" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Candy horns -->
+    <path fill="#ffcb57" d="M35 64Q18 33 34 13q8 20 36 24L55 68ZM181 64q17-31 1-51-8 20-36 24l15 31Z"/>
+    <path stroke="#f08e31" d="M31 33l9-4m-7 18 17-10m135-4-9-4m7 18-17-10"/>
+    <!-- Little boots -->
+    <path fill="#8843ca" d="M48 170l32 4-4 24c-2 10-47 11-45-2 1-11 12-14 17-14ZM168 170l-32 4 4 24c2 10 47 11 45-2-1-11-12-14-17-14Z"/>
+    <path fill="none" d="M44 199l2-5m12 6 1-4m113 3-2-5m-12 6-1-4"/>
+    <!-- Fluff -->
+    <path fill="#ae76f4" d="M104 30Q85 22 77 33 41 30 26 65L14 61q-1 13 7 18Q8 91 13 114L6 125q3 3 10 4c-5 25 11 45 34 53l-3 5q9 3 19 0 31 13 74 4l-1 5q14-1 23-10c32-9 46-32 41-56l7-6-8-12q4-23-7-34l8-15-13 2q-13-35-53-34l-10-9-8 4-17-16Z"/>
+    <path fill="none" stroke="#ce9fff" stroke-width="6" d="M33 73q7-22 29-30m8-1 4-1"/>
+    <path fill="#8d46d2" stroke="none" d="M25 150q37 44 142 22l-2 4q27-7 35-33-2 32-41 41l-14 8 1-6q-45 13-79-3l-14 1 2-4q-19-5-30-30Z"/>
+    <ellipse fill="#dec1ff" stroke="none" cx="108" cy="143" rx="62" ry="38"/>
+    <path fill="#9a55da" d="M36 132q11 22 32 20c14-1 15 19 0 20-18 2-37-9-41-17m153-23q-11 22-32 20c-14-1-15 19 0 20 18 2 37-9 41-17"/>
+    <path fill="none" stroke-width="3" d="M63 168l1-4m-10 2 2-5m97 7-1-4m10 2-2-5"/>
+    <!-- Hungry face -->
+    <g fill="#fffdf5">
+      <ellipse cx="73" cy="77" rx="30" ry="32"/>
+      <ellipse cx="141" cy="77" rx="30" ry="32"/>
+    </g>
+    <g fill="#322054" stroke="none">
+      <circle cx="64" cy="84" r="18"/>
+      <circle cx="132" cy="84" r="18"/>
+      <circle fill="white" cx="59" cy="78" r="6"/>
+      <circle fill="white" cx="127" cy="78" r="6"/>
+      <circle fill="#d4bdff" cx="70" cy="90" r="3"/>
+      <circle fill="#d4bdff" cx="138" cy="90" r="3"/>
+    </g>
+    <g fill="#ff91bb" stroke="none">
+      <ellipse cx="43" cy="113" rx="14" ry="7"/>
+      <ellipse cx="173" cy="113" rx="14" ry="7"/>
+    </g>
+    <path fill="#51214a" d="M70 113q40 8 76 0c-1 22-15 36-38 36s-37-14-38-36Z"/>
+    <path fill="#fb729c" stroke="none" d="M84 139q8-11 25-7 14-4 23 7-20 16-48 0Z"/>
+    <path fill="#fff7de" stroke-width="2" d="M78 116l8 13 7-11Zm44 2 7 11 8-13Z"/>
+  </g>
+</svg>

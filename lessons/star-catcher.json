@@ -118,6 +118,11 @@
     },
     {
       "id": "score",
+      "clip": {
+        "file": "clips/make-score.gif",
+        "title": "Create the Score variable",
+        "alt": "Choose Stage, then Variables and Make a Variable. Enter Score and choose OK. The score appears on the stage."
+      },
       "title": "Count each catch once.",
       "expectedBehavior": "A catch earns one point and sends Star back up. A miss earns nothing. The flag resets Score.",
       "conceptExplanation": "A variable stores a number. The loop checks for a collision many times a second. Moving Star away right after a catch stops it from scoring again.",
@@ -279,6 +284,43 @@
       "programmingConcept": "Difficulty",
       "requires": [],
       "compatibility": "Use one point per catch. This works with either steering method and Win at five."
+    },
+    {
+      "id": "snow",
+      "exampleFile": "examples/star-catcher-snow.sb3",
+      "title": "Fly through space snow.",
+      "expectedBehavior": "Tiny flakes drift behind your ship while you catch stars.",
+      "conceptExplanation": "One dot can only fall in one place. A clone is a temporary copy. Each copy starts at its own x position and disappears at the bottom.",
+      "guidedSteps": [
+        "Choose Paint to make a sprite named Snow. Paint one small white dot in the center.",
+        "On Snow, hide the original and make a clone every 0.3 seconds.",
+        "Start a separate when I start as a clone stack. Send each copy to the back, move it to a random spot at the top and show it.",
+        "Move down 3 steps at a time. Delete this clone below the loop so old flakes don’t pile up."
+      ],
+      "hints": {
+        "think": "How can the next flake start falling while the first is still in the air?",
+        "find": [
+          "Events → when green flag clicked",
+          "Control → forever, create clone of, wait seconds, when I start as a clone, repeat until, delete this clone",
+          "Looks → hide, go to back layer, show",
+          "Motion → go to x: y:, change y by, y position",
+          "Operators → pick random, less than"
+        ],
+        "build": [
+          {
+            "sprite": "Snow",
+            "change": "add",
+            "placement": "Build both stacks on Snow. Leave Ship, Star and Stage alone.",
+            "scratchblocks": "when green flag clicked\nhide\nforever\n  create clone of [myself v]\n  wait (0.3) seconds\nend\n\nwhen I start as a clone\ngo to [back v] layer\ngo to x: (pick random (-225) to (225)) y: (165)\nshow\nrepeat until <(y position) < (-165)>\n  change y by (-3)\nend\ndelete this clone"
+          }
+        ]
+      },
+      "experiment": "Try a 0.6 second wait. Predict what happens to the number of flakes on screen.",
+      "functionalTest": "Look for several dots at different heights. Let a dot pass through Ship. Only catching Star should score.",
+      "difficulty": "Intermediate",
+      "programmingConcept": "Clones",
+      "requires": [],
+      "compatibility": "Add a new sprite after Step 3. All steering and scoring upgrades still work."
     }
   ],
   "completion": {

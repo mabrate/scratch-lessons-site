@@ -10,18 +10,8 @@ function projectCard(project) {
   const label = el('span');
   const action = el('a', { class: 'button button-primary', href: lessonLink(project.id) }, label, icon('right'));
   const reading = projectProgress(project.id, project.requiredIds, project.testIds);
-  const node = el('article', { class: 'project-card panel', 'aria-labelledby': 'project-title-' + project.id },
-    el('div', { class: 'project-thumbnail' }, el('img', { src: project.thumbnail.path, alt: project.thumbnail.alt })),
-    el('div', { class: 'project-details' },
-      el('div', { class: 'project-eyebrow' },
-        el('span', {}, 'Project ' + String(project.number).padStart(2, '0')),
-        el('span', { class: project.required ? 'required-label' : 'optional-label' }, project.required ? 'Required' : 'Optional')),
-      el('h3', { id: 'project-title-' + project.id }, project.title),
-      el('p', {}, project.mission),
-      el('ul', { class: 'lesson-meta', 'aria-label': 'Time and concepts' },
-        el('li', { class: 'lesson-duration' }, icon('clock'), timeLabel(project.estimatedMinutes)),
-        ...project.concepts.map(concept => el('li', {}, concept)))),
-    el('div', { class: 'project-card-actions' }, badge, action));
+  const card = project.branchStep ? branchCard : standardCard;
+  const node = card(project, badge, action);
 
   return {
     node,
@@ -37,6 +27,46 @@ function projectCard(project) {
   };
 }
 
+function standardCard(project, badge, action) {
+  return el('article', { class: 'project-card panel', 'aria-labelledby': 'project-title-' + project.id },
+    el('div', { class: 'project-thumbnail' }, el('img', { src: project.thumbnail.path, alt: project.thumbnail.alt })),
+    el('div', { class: 'project-details' },
+      el('div', { class: 'project-eyebrow' },
+        el('span', {}, 'Project ' + String(project.number).padStart(2, '0')),
+        el('span', { class: project.required ? 'required-label' : 'optional-label' }, project.required ? 'Required' : 'Optional')),
+      el('h3', { id: 'project-title-' + project.id }, project.title),
+      el('p', {}, project.mission),
+      el('ul', { class: 'lesson-meta', 'aria-label': 'Time and concepts' },
+        el('li', { class: 'lesson-duration' }, icon('clock'), timeLabel(project.estimatedMinutes)),
+        ...project.concepts.map(concept => el('li', {}, concept)))),
+    el('div', { class: 'project-card-actions' }, badge, action));
+}
+
+function branchCard(project, badge, action) {
+  const step = project.branchStep;
+  const final = step.position === step.total;
+  const titleId = 'project-title-' + project.id;
+  const label = final ? 'Final project' : 'Skill ' + step.position;
+  return el('article', { class: 'skill-node', 'aria-labelledby': titleId },
+    el('div', { class: 'skill-art' },
+      el('img', { src: project.thumbnail.path, alt: project.thumbnail.alt }),
+      el('span', { class: 'skill-label' }, label)),
+    el('div', { class: 'skill-copy' },
+      el('h3', { id: titleId }, project.title),
+      el('p', { class: 'skill-goal' }, project.mission),
+      el('p', { class: 'skill-time' }, timeLabel(project.estimatedMinutes),
+        ' · ', project.required ? 'Required' : 'Optional')),
+    el('div', { class: 'skill-actions' }, badge, action));
+}
+
+function branchMap(unit, cards) {
+  return el('section', { class: 'skill-map', 'aria-labelledby': 'branch-' + unit.id },
+    el('div', { class: 'skill-heading' },
+      el('h3', { id: 'branch-' + unit.id }, unit.branch.title),
+      el('p', {}, unit.branch.description)),
+    el('div', { class: 'skill-path' }, ...cards.map(card => card.node)));
+}
+
 export function curriculum({ units, projects }) {
   const meter = el('progress', { 'aria-labelledby': 'progress-heading', 'aria-describedby': 'progress-count' });
   const count = el('p', { id: 'progress-count' });
@@ -45,13 +75,13 @@ export function curriculum({ units, projects }) {
   const unitsList = units.map((unit, index) => {
     const matching = cards.filter(card => card.project.unit === unit.id);
     const heading = 'unit-' + unit.id;
-    return el('section', { class: 'curriculum-unit', 'aria-labelledby': heading },
+    return el('section', { class: 'curriculum-unit', id: unit.id, 'aria-labelledby': heading },
       el('div', { class: 'unit-heading' },
         el('span', { class: 'unit-number', 'aria-label': 'Unit ' + (index + 1) }, String(index + 1).padStart(2, '0')),
         el('div', {},
           el('h2', { id: heading }, unit.title),
-          el('p', {}, unit.description))),
-      matching.length
+          unit.description && el('p', {}, unit.description))),
+      unit.branch && matching.length ? branchMap(unit, matching) : matching.length
         ? el('div', { class: 'unit-projects' }, ...matching.map(card => card.node))
         : el('p', { class: 'unit-empty' }, 'No published projects yet.'));
   });

@@ -1,0 +1,140 @@
+{
+  "id": "feed-the-monster",
+  "unit": "programming-fundamentals",
+  "title": "Feed the Monster",
+  "mission": "Sense when a donut touches the monster and make it smile.",
+  "estimatedMinutes": {
+    "min": 15,
+    "max": 20
+  },
+  "concepts": ["Dragging", "Sensing", "If / else"],
+  "required": false,
+  "thumbnail": {
+    "path": "projects/feed-the-monster/assets/hungry.svg",
+    "alt": "A fluffy purple monster with two little fangs and a hungry grin."
+  },
+  "demo": {
+    "file": "examples/feed-the-monster-demo.sb3",
+    "explorationPrompt": "Press Start. Drag the pink frosting and drop the donut on the monster’s belly. Now put it back on the plate. What changes?",
+    "controls": [
+      "Press Start. Grab the pink frosting and drag the donut.",
+      "Let go over the monster. Look for hearts above its head.",
+      "Try the bonus with Space or the Feed a donut button. Restart puts the donut back on its plate."
+    ],
+    "actions": [
+      { "label": "Feed a donut", "sprite": "Snack", "key": "space" }
+    ]
+  },
+  "starter": {
+    "file": "examples/feed-the-monster-starter.sb3",
+    "openInstructions": "In a fresh Scratch project, choose File → Load from your computer. Open feed-the-monster-starter.sb3 and select Snack below the stage.",
+    "saveInstructions": "Choose File → Save to your computer. Give your copy a new name so you can keep the starter."
+  },
+  "requiredChallenges": [
+    {
+      "id": "drag",
+      "step": 1,
+      "title": "Serve the donut.",
+      "expectedBehavior": "The donut starts on the plate. A player can drag it anywhere on the stage.",
+      "conceptExplanation": "Setting the drag mode lets players move a sprite even in full screen.",
+      "guidedSteps": [
+        "Select Snack, the donut. Start a green flag stack.",
+        "Snap go to x y under the flag. Enter −125 for x and −60 for y to put the donut on the plate.",
+        "Add set drag mode and choose draggable."
+      ],
+      "hints": {
+        "think": "Where should the donut go if someone restarts the game?",
+        "find": [
+          "Events → when green flag clicked",
+          "Motion → go to x y",
+          "Sensing → set drag mode"
+        ],
+        "build": [
+          {
+            "sprite": "Snack",
+            "change": "add",
+            "placement": "Build this stack on the donut.",
+            "scratchblocks": "when green flag clicked\ngo to x: (-125) y: (-60)\nset drag mode [draggable v]"
+          }
+        ]
+      },
+      "experiment": "In Costumes, add your favorite sprinkles with the brush.",
+      "functionalTest": "Switch to full screen and press the green flag. Drag the donut off the plate. Press the flag again to bring it back."
+    },
+    {
+      "id": "sense",
+      "step": 2,
+      "title": "Make the monster happy.",
+      "expectedBehavior": "Hearts appear when the donut lands on the monster. Take it away and the monster looks hungry again.",
+      "conceptExplanation": "The forever loop keeps asking whether the sprites touch. If the answer is yes, the first action runs. Otherwise, the action under else runs.",
+      "guidedSteps": [
+        "Leave full screen. Select Monster. Start a new green flag stack and attach forever.",
+        "Fit an if then else block inside forever. Drag touching into the diamond hole and choose Snack from its menu.",
+        "Inside the top opening, switch the costume to Happy. Under else, switch it to Hungry."
+      ],
+      "hints": {
+        "think": "What should the face look like when the answer to touching Snack is no?",
+        "find": [
+          "Events → when green flag clicked",
+          "Control → forever, if then else",
+          "Sensing → touching",
+          "Looks → switch costume to"
+        ],
+        "build": [
+          {
+            "sprite": "Monster",
+            "change": "add",
+            "placement": "Keep the donut’s code. This stack belongs on the monster.",
+            "scratchblocks": "when green flag clicked\nforever\n  if <touching [Snack v]?> then\n    switch costume to [Happy v]\n  else\n    switch costume to [Hungry v]\n  end\nend"
+          }
+        ]
+      },
+      "experiment": "Swap Happy and Hungry in your blocks. How does a monster that hates donuts behave?",
+      "functionalTest": "With Happy on top, press the flag. Drop the donut near the monster, then on its belly. Let go each time. Only the second drop should bring out the hearts."
+    }
+  ],
+  "functionalChecklist": [
+    { "id": "plate", "label": "I can drag the donut in full screen and reset it with the flag." },
+    { "id": "happy", "label": "The monster changes its face when I drop the donut on it." },
+    { "id": "hungry", "label": "The face changes back when I take the donut away." }
+  ],
+  "bonusChallenges": [
+    {
+      "id": "delivery",
+      "title": "Launch a flying donut.",
+      "expectedBehavior": "Tap Space and the donut delivers itself, just like in the demo.",
+      "difficulty": "Easy",
+      "programmingConcept": "Keyboard events",
+      "requires": [],
+      "compatibility": "Keep both flag stacks. Add a separate stack to Snack.",
+      "conceptExplanation": "The same touching test works whether you drag the donut or send it flying with code.",
+      "guidedSteps": [
+        "Select Snack and start a when space key pressed stack.",
+        "Glide to the monster, wait one second, then glide back to the plate."
+      ],
+      "hints": {
+        "think": "Why might you want the donut to pause before flying back?",
+        "find": [
+          "Events → when key pressed",
+          "Motion → glide to x y",
+          "Control → wait seconds"
+        ],
+        "build": [
+          {
+            "sprite": "Snack",
+            "change": "add",
+            "placement": "Build beside the flag stack on the donut.",
+            "scratchblocks": "when [space v] key pressed\nglide (0.4) secs to x: (95) y: (-20)\nwait (1) seconds\nglide (0.4) secs to x: (-125) y: (-60)"
+          }
+        ]
+      },
+      "experiment": "Change both glide times to 2 seconds for a slow-motion snack.",
+      "functionalTest": "Press the flag and tap Space once. Watch for both faces as the donut travels there and back."
+    }
+  ],
+  "completion": {
+    "buttonLabel": "Complete Project",
+    "criterion": "Build both stacks and test the monster’s two reactions. Save your own Scratch project file.",
+    "actions": ["Continue to the next available project", "Return to the curriculum", "Try the bonus"]
+  }
+}
